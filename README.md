@@ -1,114 +1,330 @@
-# AIOGram
+# نظام حجز المواعيد والطوابير للدوائر الرسمية السورية
+# Syrian Government Appointment & Queue Management System
 
-[![Financial Contributors on Open Collective](https://opencollective.com/aiogram/all/badge.svg?style=flat-square)](https://opencollective.com/aiogram) 
-[![\[Telegram\] aiogram live](https://img.shields.io/badge/telegram-aiogram-blue.svg?style=flat-square)](https://t.me/aiogram_live)
-[![PyPi Package Version](https://img.shields.io/pypi/v/aiogram.svg?style=flat-square)](https://pypi.python.org/pypi/aiogram)
-[![PyPi status](https://img.shields.io/pypi/status/aiogram.svg?style=flat-square)](https://pypi.python.org/pypi/aiogram)
-[![Downloads](https://img.shields.io/pypi/dm/aiogram.svg?style=flat-square)](https://pypi.python.org/pypi/aiogram)
-[![Supported python versions](https://img.shields.io/pypi/pyversions/aiogram.svg?style=flat-square)](https://pypi.python.org/pypi/aiogram)
-[![Telegram Bot API](https://img.shields.io/badge/Telegram%20Bot%20API-5.0-blue.svg?style=flat-square&logo=telegram)](https://core.telegram.org/bots/api)
-[![Documentation Status](https://img.shields.io/readthedocs/aiogram?style=flat-square)](http://docs.aiogram.dev/en/latest/?badge=latest)
-[![Github issues](https://img.shields.io/github/issues/aiogram/aiogram.svg?style=flat-square)](https://github.com/aiogram/aiogram/issues)
-[![MIT License](https://img.shields.io/pypi/l/aiogram.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+نظام متكامل لحجز المواعيد وإدارة الطوابير لدى الدوائر الرسمية في سورية يدعم اللغتين العربية والإنكليزية.
 
-**aiogram** is a pretty simple and fully asynchronous framework for [Telegram Bot API](https://core.telegram.org/bots/api) written in Python 3.7 with [asyncio](https://docs.python.org/3/library/asyncio.html) and [aiohttp](https://github.com/aio-libs/aiohttp). It helps you to make your bots faster and simpler.
+A comprehensive appointment booking and queue management system for Syrian government offices supporting both Arabic and English languages.
 
+## ✨ الميزات الرئيسية / Key Features
 
-## Examples
-<details>
-  <summary>📚 Click to see some basic examples</summary>
+### 🏛️ للمواطنين / For Citizens
+- ✅ إنشاء حساب عبر رقم الهاتف والبريد الإلكتروني
+- ✅ تسجيل الدخول الآمن مع إمكانية استعادة كلمة المرور
+- ✅ اختيار المحافظة والمدينة والمنطقة والمؤسسة
+- ✅ حجز المواعيد بفترات 15 دقيقة
+- ✅ تذكيرات قبل الموعد (24 ساعة و 2 ساعة)
+- ✅ تعديل أو إلغاء المواعيد
+- ✅ تسجيل الوصول عبر الكود أو QR Code
+- ✅ تتبع حالة الطابور والوقت المتوقع
+- ✅ تقييم الخدمة بعد الانتهاء
 
+### 👨‍💼 للموظفين / For Employees
+- ✅ واجهة خاصة لإدارة المواعيد
+- ✅ استدعاء المراجع التالي
+- ✅ إدارة فترات الاستراحة
+- ✅ تسجيل ملاحظات الخدمة
+- ✅ إحصائيات الأداء الشخصي
+- ✅ سجل المواعيد المكتملة
 
-**Few steps before getting started...**
-- First, you should obtain token for your bot from [BotFather](https://t.me/BotFather).
-- Install latest stable version of aiogram, simply running `pip install aiogram`
+### 🖥️ الشاشات العامة / Display Screens
+- ✅ عرض الطابور الحالي
+- ✅ الإعلان عن المواعيد الجاهزة
+- ✅ معلومات المكان والموظف
+- ✅ الوقت المتوقع للانتظار
 
-### Simple [`getMe`](https://core.telegram.org/bots/api#getme) request
+### 👑 لوحة الإدارة / Admin Panel
+- ✅ إدارة المؤسسات والخدمات
+- ✅ إدارة حسابات الموظفين
+- ✅ إنشاء QR Codes للمؤسسات
+- ✅ إحصائيات مفصلة وتقارير
+- ✅ تصدير البيانات
+- ✅ مراقبة النظام
 
-```python
-import asyncio
-from aiogram import Bot
+### 🚶‍♂️ المواعيد الفورية / Walk-in System
+- ✅ حجز دور فوري للمواطنين الحاضرين
+- ✅ أولوية للمواعيد المحجوزة مسبقاً
+- ✅ نظام ترقيم مختلف للمواعيد الفورية
 
+## 🛠️ التقنيات المستخدمة / Technology Stack
 
-async def main():
-    bot = Bot(token=BOT-TOKEN)
+### Backend
+- **Node.js** - Runtime environment
+- **Express.js** - Web framework
+- **MongoDB** - Database
+- **Mongoose** - ODM
+- **Socket.io** - Real-time communication
+- **JWT** - Authentication
+- **Bcrypt** - Password hashing
+- **Nodemailer** - Email notifications
+- **Twilio** - SMS notifications
+- **QRCode** - QR code generation
+- **node-cron** - Task scheduling
 
-    try:
-        me = await bot.get_me()
-        print(f"🤖 Hello, I'm {me.first_name}.\nHave a nice Day!")
-    finally:
-        await bot.close()
+### Frontend (Recommended)
+- **React.js** - UI framework
+- **Redux** - State management
+- **Material-UI** or **Ant Design** - UI components
+- **Axios** - HTTP client
+- **Socket.io-client** - Real-time updates
 
-asyncio.run(main())
+## 📋 متطلبات النظام / System Requirements
+
+- Node.js 16+ 
+- MongoDB 5.0+
+- NPM or Yarn
+- SMTP Server (for email)
+- Twilio Account (for SMS)
+
+## 🚀 التثبيت والإعداد / Installation & Setup
+
+### 1. Clone the repository
+```bash
+git clone <repository-url>
+cd syrian-appointment-system
 ```
 
-### Poll BotAPI for updates and process updates
-
-```python
-import asyncio
-from aiogram import Bot, Dispatcher, types
-
-async def start_handler(event: types.Message):
-    await event.answer(
-        f"Hello, {event.from_user.get_mention(as_html=True)} 👋!",
-        parse_mode=types.ParseMode.HTML,
-    )
-
-async def main():
-    bot = Bot(token=BOT-TOKEN)
-    try:
-        disp = Dispatcher(bot=bot)
-        disp.register_message_handler(start_handler, commands={"start", "restart"})
-        await disp.start_polling()
-    finally:
-        await bot.close()
-
-asyncio.run(main())
+### 2. Install dependencies
+```bash
+npm install
 ```
 
-### Moar!
+### 3. Environment Configuration
+Create a `.env` file in the root directory:
 
-You can find more examples in [`examples/`](https://github.com/aiogram/aiogram/tree/dev-2.x/examples) directory
+```env
+NODE_ENV=production
+PORT=5000
+MONGODB_URI=mongodb://localhost:27017/syrian-appointments
+CLIENT_URL=http://localhost:3000
 
-</details>
+# JWT Configuration
+JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
+JWT_EXPIRE=24h
 
+# Email Configuration (Gmail SMTP)
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USER=your-email@gmail.com
+EMAIL_PASS=your-app-password
 
-## Official aiogram resources:
- - News: [@aiogram_live](https://t.me/aiogram_live)
- - Community: [@aiogram](https://t.me/aiogram)
- - Russian community: [@aiogram_ru](https://t.me/aiogram_ru)
- - PyPI: [aiogram](https://pypi.python.org/pypi/aiogram)
- - Documentation: [aiogram site](https://docs.aiogram.dev/en/latest/)
- - Source: [Github repo](https://github.com/aiogram/aiogram)
- - Issues/Bug tracker: [Github issues tracker](https://github.com/aiogram/aiogram/issues)
- - Test bot: [@aiogram_bot](https://t.me/aiogram_bot)
+# Twilio Configuration for SMS
+TWILIO_ACCOUNT_SID=your-twilio-account-sid
+TWILIO_AUTH_TOKEN=your-twilio-auth-token
+TWILIO_PHONE_NUMBER=+1234567890
 
-## Contributors
+# Admin Configuration
+ADMIN_EMAIL=admin@gov.sy
+ADMIN_PHONE=+963123456789
+ADMIN_PASSWORD=AdminPassword123!
 
-### Code Contributors
+# Application Settings
+DEFAULT_LANGUAGE=ar
+APPOINTMENT_SLOT_DURATION=15
+MAX_APPOINTMENTS_PER_DAY=50
+REMINDER_HOURS_BEFORE=24,2
+```
 
-This project exists thanks to all the people who contribute. [[Code of conduct](CODE_OF_CONDUCT.md)].
-<a href="https://github.com/aiogram/aiogram/graphs/contributors"><img src="https://opencollective.com/aiogram/contributors.svg?width=890&button=false" /></a>
+### 4. Database Setup
+Make sure MongoDB is running, then start the server:
 
-### Financial Contributors
+```bash
+npm run dev
+```
 
-Become a financial contributor and help us sustain our community. [[Contribute](https://opencollective.com/aiogram/contribute)]
+The server will create the necessary database collections automatically.
 
-#### Individuals
+### 5. Initial Data Setup
+Use the admin panel to:
+1. Create institutions
+2. Add services to institutions
+3. Create employee accounts
+4. Generate QR codes for institutions
 
-<a href="https://opencollective.com/aiogram"><img src="https://opencollective.com/aiogram/individuals.svg?width=890"></a>
+## 📚 API Documentation
 
-#### Organizations
+### Authentication Endpoints
+- `POST /api/auth/register` - User registration
+- `POST /api/auth/login` - User login
+- `POST /api/auth/employee/login` - Employee login
+- `POST /api/auth/verify` - Account verification
+- `POST /api/auth/forgot-password` - Password reset request
+- `POST /api/auth/reset-password` - Password reset
 
-Support this project with your organization. Your logo will show up here with a link to your website. [[Contribute](https://opencollective.com/aiogram/contribute)]
+### Appointment Endpoints
+- `GET /api/appointments/my-appointments` - Get user appointments
+- `POST /api/appointments/book` - Book new appointment
+- `PUT /api/appointments/:id/modify` - Modify appointment
+- `PUT /api/appointments/:id/cancel` - Cancel appointment
+- `POST /api/appointments/:id/feedback` - Submit feedback
 
-<a href="https://opencollective.com/aiogram/organization/0/website"><img src="https://opencollective.com/aiogram/organization/0/avatar.png"></a>
-<a href="https://opencollective.com/aiogram/organization/1/website"><img src="https://opencollective.com/aiogram/organization/1/avatar.png"></a>
-<a href="https://opencollective.com/aiogram/organization/2/website"><img src="https://opencollective.com/aiogram/organization/2/avatar.png"></a>
-<a href="https://opencollective.com/aiogram/organization/3/website"><img src="https://opencollective.com/aiogram/organization/3/avatar.png"></a>
-<a href="https://opencollective.com/aiogram/organization/4/website"><img src="https://opencollective.com/aiogram/organization/4/avatar.png"></a>
-<a href="https://opencollective.com/aiogram/organization/5/website"><img src="https://opencollective.com/aiogram/organization/5/avatar.png"></a>
-<a href="https://opencollective.com/aiogram/organization/6/website"><img src="https://opencollective.com/aiogram/organization/6/avatar.png"></a>
-<a href="https://opencollective.com/aiogram/organization/7/website"><img src="https://opencollective.com/aiogram/organization/7/avatar.png"></a>
-<a href="https://opencollective.com/aiogram/organization/8/website"><img src="https://opencollective.com/aiogram/organization/8/avatar.png"></a>
-<a href="https://opencollective.com/aiogram/organization/9/website"><img src="https://opencollective.com/aiogram/organization/9/avatar.png"></a>
+### Institution Endpoints
+- `GET /api/institutions/locations` - Get all locations
+- `GET /api/institutions/by-location` - Get institutions by location
+- `GET /api/institutions/:id` - Get institution details
+- `GET /api/institutions/:id/available-slots` - Get available time slots
+
+### Queue Management Endpoints
+- `POST /api/queue/check-in` - Check-in for appointment
+- `POST /api/queue/walk-in` - Create walk-in appointment
+- `GET /api/queue/display/:institutionId` - Get display screen data
+- `GET /api/queue/status/:appointmentNumber` - Get appointment status
+
+### Employee Endpoints
+- `GET /api/employee/dashboard` - Employee dashboard
+- `POST /api/employee/next-appointment` - Get next appointment
+- `POST /api/employee/complete-appointment` - Complete appointment
+- `POST /api/employee/start-break` - Start break
+- `POST /api/employee/end-break` - End break
+
+### Admin Endpoints
+- `POST /api/admin/login` - Admin login
+- `GET /api/admin/dashboard` - Admin dashboard
+- `GET /api/admin/institutions` - Manage institutions
+- `GET /api/admin/services` - Manage services
+- `GET /api/admin/employees` - Manage employees
+- `GET /api/admin/statistics` - System statistics
+
+## 🔐 الأمان / Security Features
+
+- JWT token authentication
+- Password hashing with bcrypt
+- Rate limiting
+- Input validation
+- CORS protection
+- Helmet security headers
+- Environment variable protection
+
+## 📱 واجهات المستخدم / User Interfaces
+
+### 1. واجهة المواطن / Citizen Interface
+- Registration and login
+- Institution and service selection
+- Appointment booking calendar
+- Appointment management
+- Check-in system
+- Queue status tracking
+
+### 2. واجهة الموظف / Employee Interface
+- Employee dashboard
+- Queue management
+- Appointment processing
+- Break management
+- Performance statistics
+
+### 3. شاشة العرض / Display Screen
+- Current queue display
+- Real-time updates
+- Appointment announcements
+- Waiting time estimates
+
+### 4. لوحة الإدارة / Admin Panel
+- System overview dashboard
+- Institution management
+- Service configuration
+- Employee management
+- Statistics and reports
+- Data export functionality
+
+## 🔄 العمليات التلقائية / Automated Processes
+
+### Notification Scheduler
+- 24-hour appointment reminders
+- 2-hour appointment reminders
+- SMS and email notifications
+
+### Queue Management
+- Automatic queue position updates
+- Real-time status broadcasting
+- Priority handling for pre-booked appointments
+
+### System Maintenance
+- Daily cleanup of old appointments
+- No-show appointment marking
+- Performance statistics calculation
+
+## 🌐 الدعم متعدد اللغات / Multi-language Support
+
+The system supports both Arabic and English:
+- RTL/LTR text direction
+- Localized date and time formats
+- Translated interface elements
+- Bilingual database content
+
+## 📊 التقارير والإحصائيات / Reports & Analytics
+
+- Daily appointment summaries
+- Institution performance metrics
+- Employee productivity statistics
+- Service popularity analysis
+- Wait time analytics
+- Customer satisfaction ratings
+
+## 🔧 الصيانة والمراقبة / Maintenance & Monitoring
+
+### Health Checks
+- `GET /api/health` - System health status
+
+### Logging
+- Application logs for debugging
+- Error tracking and reporting
+- Performance monitoring
+
+### Backup Recommendations
+- Regular MongoDB backups
+- Environment configuration backups
+- QR code and media file backups
+
+## 🚀 النشر / Deployment
+
+### Production Environment
+1. Set up MongoDB cluster
+2. Configure SMTP and SMS services
+3. Set production environment variables
+4. Use process manager (PM2)
+5. Set up reverse proxy (Nginx)
+6. Enable SSL/TLS certificates
+
+### Docker Deployment
+```dockerfile
+# Dockerfile example
+FROM node:16-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+COPY . .
+EXPOSE 5000
+CMD ["npm", "start"]
+```
+
+## 🤝 المساهمة / Contributing
+
+1. Fork the repository
+2. Create feature branch
+3. Commit changes
+4. Push to branch
+5. Create Pull Request
+
+## 📄 الترخيص / License
+
+MIT License - See LICENSE file for details
+
+## 📞 الدعم الفني / Support
+
+For technical support and questions:
+- Email: support@gov.sy
+- Phone: +963-11-XXXXXX
+
+## 🔮 التطوير المستقبلي / Future Enhancements
+
+- Mobile applications (iOS/Android)
+- Integration with government ID systems
+- Advanced analytics and AI insights
+- Multi-tenant architecture
+- API for third-party integrations
+- Enhanced security features
+- Performance optimizations
+
+---
+
+**نظام حجز المواعيد السوري - تطوير الحكومة الرقمية**
+**Syrian Appointment System - Digital Government Initiative**
